@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-111303-C08B-hanna-a281186-real-exponent-positivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every real $t$, at least one $G\\in\\mathbb R[[x]]$ with $G(0)=1$ satisfies\n\n$$\nG(x)=\\exp\\!\\left(G(x)^{-1}\\int_0^x G(u)^t\\,du\\right).\n$$\n\nFor every such solution $G$ at exponent $t$,\n\n$$\n\\bigl(\\forall n\\in\\mathbb N,\\ [x^n]G(x)\\ge 0\\bigr)\n\\quad\\Longleftrightarrow\\quad t\\ge \\frac{8}{3}.\n$$",
+          "title": "Hanna’s real-exponent coefficient positivity conjecture (OEIS A281186)",
+          "value": "The conjecture asks whether the exponent $t$ alone determines coefficientwise nonnegativity of the implicit series. At $t=8/3$, A281186 lists the coefficients with positive scale factors $n!3^n$."
+        },
+        "zh": {
+          "statement": "对每个实数 $t$，至少存在一个满足 $G(0)=1$ 的 $G\\in\\mathbb R[[x]]$，使得\n\n$$\nG(x)=\\exp\\!\\left(G(x)^{-1}\\int_0^x G(u)^t\\,du\\right).\n$$\n\n对该指数 $t$ 下的每个这样的解 $G$，都有\n\n$$\n\\bigl(\\forall n\\in\\mathbb N,\\ [x^n]G(x)\\ge 0\\bigr)\n\\quad\\Longleftrightarrow\\quad t\\ge \\frac{8}{3}.\n$$",
+          "title": "Hanna 的实指数系数非负性猜想（OEIS A281186）",
+          "value": "这个猜想考察实指数 $t$ 是否足以判定隐式定义的级数的系数是否全都非负。当 $t=8/3$ 时，A281186 按正因子 $n!3^n$ 放大后的数值列出系数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "Internal revision #10 (12 March 2017), sole %C comment, beginning “Conjecture: if G(x)” and ending “iff t >= 8/3.” The %e expansion starts with 1 and the %o PARI example uses intformal.",
+        "path": "README.md",
+        "prior_credit": "Hanna posed the conjecture in OEIS A281186. TrureTuring’s pinned theorem negates the full assertion with existence made explicit. It shows that the conjectured nonnegativity at $t=8/3$ conflicts with a forced negative coefficient in degree $720$.",
+        "revision": "df8dd93ed9837e05bf4666ff55bf2e344960ec50",
+        "sha256": "6d7b8d4f07a3bbd89af0cfdba78ba9f59741631096f5f34824870aa5bb6a5480"
+      },
+      "state": "preparing",
+      "target_digest": "c0c159bc3f1b0269aaa4cf78642dc82524b4cf0ed17105258e7edf59ba9e76f9"
+    }
+  }
 }
