@@ -24,6 +24,30 @@
           "value": "这个猜想考察实指数 $t$ 是否足以判定隐式定义的级数的系数是否全都非负。当 $t=8/3$ 时，A281186 按正因子 $n!3^n$ 放大后的数值列出系数。"
         }
       },
+      "review": {
+        "boundary_cases": "The threshold includes equality at 8/3. The coefficient at degree zero is one by normalization. The exponent and coefficient degree have no finite range restriction.",
+        "correspondence": {
+          "conclusion": "At every real t a normalized solution exists, and every such solution has nonnegative coefficients at all natural degrees exactly when t is at least 8/3.",
+          "correspondence": "The lower limit zero becomes a primitive with zero constant term. The formal real power and coefficient extraction use Mathlib operations. The threshold retains both directions.",
+          "definitions": "The %e expansion and %o intformal computation ground the real formal-series reading and the zero-constant primitive. Lean uses constantCoeff, derivative, formal exp and logOf, inverse, and coeff.",
+          "hypotheses": "A solution G is a real formal power series with constant coefficient one and satisfies the displayed equation via a real formal primitive J with constant coefficient zero and derivative equal to the formal real power of G.",
+          "reviewer": "site-review-DEc3G4hDhswcc1pLNHiMhbZmJF2HkdQu6OKCNuex_P8",
+          "scope": "The OEIS contribution is the conditional sign conjecture. The registered reading makes existence explicit following TrureTuring preregistration #24155. The later refutation addresses the whole registered assertion.",
+          "source_statement": "The sole %C comment in A281186 revision 10 asks for the exact equivalence between coefficientwise nonnegativity and t at least 8/3 for the implicit series at a fixed real t."
+        },
+        "dependencies": "The frozen target imports Mathlib and uses real field and formal power-series operations. The separate proof citation is pinned to a fixed TrureTuring revision.",
+        "domains": "The exponent ranges over all real numbers, G and J range over real formal power series, and the coefficient index ranges over the natural numbers including zero.",
+        "evidence": {
+          "audit_sha256": "59eb1cbfe21232aa792ea4749403914d90354dbca90195c01e654977b44f12e7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "beb99d6cc3bd32cbb968bd66c06b52351f84a4dd34dae4db5029e550c98097a1"
+        },
+        "nonvacuity": "For each fixed t, the normalized fixed-point equation determines each positive-degree coefficient from lower degrees. The primitive raises order by one and multiplication by the reciprocal retains this dependence. The target explicitly requires a witness at each t.",
+        "preparer": "site-publication-df8dd93ed9837e05bf4666ff55bf2e344960ec50",
+        "reviewer": "site-review-DEc3G4hDhswcc1pLNHiMhbZmJF2HkdQu6OKCNuex_P8",
+        "source_sha256": "6d7b8d4f07a3bbd89af0cfdba78ba9f59741631096f5f34824870aa5bb6a5480",
+        "target_digest": "c0c159bc3f1b0269aaa4cf78642dc82524b4cf0ed17105258e7edf59ba9e76f9"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "df8dd93ed9837e05bf4666ff55bf2e344960ec50",
         "sha256": "6d7b8d4f07a3bbd89af0cfdba78ba9f59741631096f5f34824870aa5bb6a5480"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c0c159bc3f1b0269aaa4cf78642dc82524b4cf0ed17105258e7edf59ba9e76f9"
     }
   }

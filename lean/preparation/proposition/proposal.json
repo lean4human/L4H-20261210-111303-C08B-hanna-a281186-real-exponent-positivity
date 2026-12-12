@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every real $t$, at least one $G\\in\\mathbb R[[x]]$ with $G(0)=1$ satisfies",
+      "id": "domain-normalization",
+      "lean_fragment": "def hannaA281186IsSourceSeries (t : ℝ) (G : PowerSeries ℝ) : Prop :=\n  PowerSeries.constantCoeff G = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $G(0)=1$, take $G^t=\\exp(t\\log G)$ using the formal logarithm of $G$ and the formal exponential of a series vanishing at zero.",
+      "id": "real-power",
+      "lean_fragment": "      PowerSeries.derivative J =\n        (PowerSeries.exp ℝ).subst (t • PowerSeries.logOf G)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The integral denotes the formal primitive $J$ with $J(0)=0$ and $J'=G^t$.",
+      "id": "formal-primitive",
+      "lean_fragment": "∃ J : PowerSeries ℝ,\n      PowerSeries.constantCoeff J = 0 ∧\n      PowerSeries.derivative J =\n        (PowerSeries.exp ℝ).subst (t • PowerSeries.logOf G)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nG(x)=\\exp\\!\\left(G(x)^{-1}\\int_0^x G(u)^t\\,du\\right).\n$$",
+      "id": "source-equation",
+      "lean_fragment": "G = (PowerSeries.exp ℝ).subst (G⁻¹ * J)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every real $t$, at least one $G\\in\\mathbb R[[x]]$ with $G(0)=1$ satisfies\n\n$$\nG(x)=\\exp\\!\\left(G(x)^{-1}\\int_0^x G(u)^t\\,du\\right).\n$$",
+      "id": "existence",
+      "lean_fragment": "∀ t : ℝ,\n    (∃ G : PowerSeries ℝ, hannaA281186IsSourceSeries t G)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $[x^n]G(x)$ denotes the coefficient of $x^n$, and $n$ includes zero.",
+      "id": "coefficient-index",
+      "lean_fragment": "∀ j : ℕ, 0 ≤ PowerSeries.coeff j G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such solution $G$ at exponent $t$,\n\n$$\n\\bigl(\\forall n\\in\\mathbb N,\\ [x^n]G(x)\\ge 0\\bigr)\n\\quad\\Longleftrightarrow\\quad t\\ge \\frac{8}{3}.\n$$",
+      "id": "threshold-equivalence",
+      "lean_fragment": "∀ G : PowerSeries ℝ, hannaA281186IsSourceSeries t G →\n        ((∀ j : ℕ, 0 ≤ PowerSeries.coeff j G) ↔ (8 : ℝ) / 3 ≤ t)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-df8dd93ed9837e05bf4666ff55bf2e344960ec50",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the coefficientwise equivalence for every normalized solution, with a solution at each real exponent made explicit. A subsequent TrureTuring theorem negates this joint assertion at the threshold.",
+      "credit": "Paul D. Hanna posed the conjecture in the sole %C comment of OEIS A281186, internal revision 10 of 12 March 2017. TrureTuring preregistration #24155 makes existence explicit. Credit for the later formal refutation goes to TrureTuring.",
+      "motivation": "Hanna varied the real exponent in an implicit generating function and asked whether a single threshold determines when all of its coefficients are nonnegative.",
+      "statement": "For every real $t$, at least one $G\\in\\mathbb R[[x]]$ with $G(0)=1$ satisfies\n\n$$\nG(x)=\\exp\\!\\left(G(x)^{-1}\\int_0^x G(u)^t\\,du\\right).\n$$\n\nFor every such solution $G$ at exponent $t$,\n\n$$\n\\bigl(\\forall n\\in\\mathbb N,\\ [x^n]G(x)\\ge 0\\bigr)\n\\quad\\Longleftrightarrow\\quad t\\ge \\frac{8}{3}.\n$$",
+      "title": "Hanna’s real-exponent coefficient positivity conjecture (OEIS A281186)"
+    },
+    "zh": {
+      "contribution": "冻结目标对每个归一化解陈述原文的系数非负性等价式，并显式写出每个实指数下解的存在性。TrureTuring 后续定理在阈值处否证这一合取命题。",
+      "credit": "Paul D. Hanna 在 OEIS A281186 内部第 10 版（2017 年 3 月 12 日）的唯一一条 %C 评论中提出猜想。TrureTuring 预注册 #24155 显式写出存在性。后续形式化否证归于 TrureTuring。",
+      "motivation": "Hanna 改变隐式生成函数中的实指数，问是否有一个阈值恰好判定该级数的所有系数均非负。",
+      "statement": "对每个实数 $t$，至少存在一个满足 $G(0)=1$ 的 $G\\in\\mathbb R[[x]]$，使得\n\n$$\nG(x)=\\exp\\!\\left(G(x)^{-1}\\int_0^x G(u)^t\\,du\\right).\n$$\n\n对该指数 $t$ 下的每个这样的解 $G$，都有\n\n$$\n\\bigl(\\forall n\\in\\mathbb N,\\ [x^n]G(x)\\ge 0\\bigr)\n\\quad\\Longleftrightarrow\\quad t\\ge \\frac{8}{3}.\n$$",
+      "title": "Hanna 的实指数系数非负性猜想（OEIS A281186）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-111303-C08B-hanna-a281186-real-exponent-positivity",
+  "review_scope": {
+    "boundary_cases": "The threshold includes equality at 8/3. The coefficient at degree zero is one by normalization. The exponent and coefficient degree have no finite range restriction.",
+    "correspondence": {
+      "conclusion": "At every real t a normalized solution exists, and every such solution has nonnegative coefficients at all natural degrees exactly when t is at least 8/3.",
+      "correspondence": "The lower limit zero becomes a primitive with zero constant term. The formal real power and coefficient extraction use Mathlib operations. The threshold retains both directions.",
+      "definitions": "The %e expansion and %o intformal computation ground the real formal-series reading and the zero-constant primitive. Lean uses constantCoeff, derivative, formal exp and logOf, inverse, and coeff.",
+      "hypotheses": "A solution G is a real formal power series with constant coefficient one and satisfies the displayed equation via a real formal primitive J with constant coefficient zero and derivative equal to the formal real power of G.",
+      "reviewer": "site-review-DEc3G4hDhswcc1pLNHiMhbZmJF2HkdQu6OKCNuex_P8",
+      "scope": "The OEIS contribution is the conditional sign conjecture. The registered reading makes existence explicit following TrureTuring preregistration #24155. The later refutation addresses the whole registered assertion.",
+      "source_statement": "The sole %C comment in A281186 revision 10 asks for the exact equivalence between coefficientwise nonnegativity and t at least 8/3 for the implicit series at a fixed real t."
+    },
+    "dependencies": "The frozen target imports Mathlib and uses real field and formal power-series operations. The separate proof citation is pinned to a fixed TrureTuring revision.",
+    "domains": "The exponent ranges over all real numbers, G and J range over real formal power series, and the coefficient index ranges over the natural numbers including zero.",
+    "nonvacuity": "For each fixed t, the normalized fixed-point equation determines each positive-degree coefficient from lower degrees. The primitive raises order by one and multiplication by the reciprocal retains this dependence. The target explicitly requires a witness at each t.",
+    "preparer": "site-publication-df8dd93ed9837e05bf4666ff55bf2e344960ec50",
+    "reviewer": "site-review-DEc3G4hDhswcc1pLNHiMhbZmJF2HkdQu6OKCNuex_P8",
+    "source_sha256": "6d7b8d4f07a3bbd89af0cfdba78ba9f59741631096f5f34824870aa5bb6a5480",
+    "target_digest": "c0c159bc3f1b0269aaa4cf78642dc82524b4cf0ed17105258e7edf59ba9e76f9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "Internal revision #10 (12 March 2017), sole %C comment, beginning “Conjecture: if G(x)” and ending “iff t >= 8/3.” The %e expansion starts with 1 and the %o PARI example uses intformal.",
+    "path": "README.md",
+    "prior_credit": "Hanna posed the conjecture in OEIS A281186. TrureTuring’s pinned theorem negates the full assertion with existence made explicit. It shows that the conjectured nonnegativity at $t=8/3$ conflicts with a forced negative coefficient in degree $720$.",
+    "revision": "df8dd93ed9837e05bf4666ff55bf2e344960ec50",
+    "sha256": "6d7b8d4f07a3bbd89af0cfdba78ba9f59741631096f5f34824870aa5bb6a5480"
+  },
+  "source_digest": "6d7b8d4f07a3bbd89af0cfdba78ba9f59741631096f5f34824870aa5bb6a5480",
+  "sources": {
+    "README.md": {
+      "sha256": "6d7b8d4f07a3bbd89af0cfdba78ba9f59741631096f5f34824870aa5bb6a5480"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The formal primitive is fixed by requiring its value at zero to vanish. -/\ndef hannaA281186IsSourceSeries (t : ℝ) (G : PowerSeries ℝ) : Prop :=\n  PowerSeries.constantCoeff G = 1 ∧\n    ∃ J : PowerSeries ℝ,\n      PowerSeries.constantCoeff J = 0 ∧\n      PowerSeries.derivative J =\n        (PowerSeries.exp ℝ).subst (t • PowerSeries.logOf G) ∧\n      G = (PowerSeries.exp ℝ).subst (G⁻¹ * J)\n\n/-- Hanna's existence and coefficient sign assertion at every real exponent. -/\ndef wishpool_target_prop : Prop :=\n  ∀ t : ℝ,\n    (∃ G : PowerSeries ℝ, hannaA281186IsSourceSeries t G) ∧\n      ∀ G : PowerSeries ℝ, hannaA281186IsSourceSeries t G →\n        ((∀ j : ℕ, 0 ≤ PowerSeries.coeff j G) ↔ (8 : ℝ) / 3 ≤ t)\n",
+    "state": "preparing",
+    "target_digest": "c0c159bc3f1b0269aaa4cf78642dc82524b4cf0ed17105258e7edf59ba9e76f9"
+  },
+  "target_id": "proposition"
+}

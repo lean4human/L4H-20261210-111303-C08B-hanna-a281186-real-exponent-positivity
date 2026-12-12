@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "All real exponents are permitted. The degree zero coefficient of every admissible G is one.",
+      "clause": "domain-normalization",
+      "conclusion": "The normalization applies to each existence witness and each series to which the coefficient sign equivalence applies.",
+      "definitions": "The constant coefficient evaluates a formal series at zero, so constantCoeff G = 1 is the stated normalization.",
+      "dependencies": "Mathlib provides the real coefficient ring, formal power-series type, and constant coefficient operation.",
+      "hypotheses": "The real series G has constant coefficient one, making G a unit and allowing its normalized formal logarithm.",
+      "nonvacuity": "The constant series one is normalized and provides the initial constant term for the coefficient recursion.",
+      "quantifiers": "The outer binder covers every real t, and the normalized-series predicate ranges over G in PowerSeries ℝ.",
+      "scope_and_credit": "Hanna’s %C supplies the real parameter. The %e expansion and %o computation ground the normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 0 the formal power is one. Negative and irrational exponents use the same normalized definition.",
+      "clause": "real-power",
+      "conclusion": "The derivative equation specifies the formal real power of G as the integrand in every admissible solution.",
+      "definitions": "Substituting t • PowerSeries.logOf G into PowerSeries.exp ℝ implements the formal expression exp(t log G).",
+      "dependencies": "Mathlib supplies PowerSeries.logOf, PowerSeries.exp, substitution, and scalar multiplication over the reals.",
+      "hypotheses": "The normalized log has zero constant coefficient, which is preserved by real scalar multiplication and permits formal exp substitution.",
+      "nonvacuity": "The normalized log and exp substitutions are defined for every real t on normalized G and impose no extra restriction on t.",
+      "quantifiers": "For each real exponent t and normalized series G, the same formal real power is used in the derivative of J.",
+      "scope_and_credit": "Hanna’s %C uses G(x)^t for real t. The fixed archive records its formal logarithm and exponential interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The primitive has zero constant coefficient and linear coefficient one because the integrand starts with one.",
+      "clause": "formal-primitive",
+      "conclusion": "The series J specified by the derivative and constant coefficient is the primitive in the source equation.",
+      "definitions": "The conjunction of constantCoeff J = 0 and the derivative identity defines the formal primitive with lower limit zero.",
+      "dependencies": "Mathlib supplies constantCoeff and derivative. These operations specify the primitive by two equations.",
+      "hypotheses": "The integrand is the formal real power of G and the coefficient field is real, permitting division by each positive degree.",
+      "nonvacuity": "Dividing each integrand coefficient by its new positive degree gives a unique zero-constant primitive over the reals.",
+      "quantifiers": "For each candidate solution G at a real t, J is an existentially bound real formal power series.",
+      "scope_and_credit": "Hanna’s %o PARI example uses intformal at 8/3 and gives evidence for the primitive convention in the general equation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The right-hand side has constant coefficient one. At t = 8/3 it specializes to the equation in the %N entry.",
+      "clause": "source-equation",
+      "conclusion": "Lean imposes the displayed integral equation as a literal equality of real formal power series.",
+      "definitions": "The inverse of G multiplies J inside the formal exponential, and substitution composes exp with their product.",
+      "dependencies": "The equation uses Mathlib formal-series inversion, multiplication, exponential, and substitution.",
+      "hypotheses": "G has constant term one and J has constant term zero, so G is invertible and their indicated product has zero constant term.",
+      "nonvacuity": "The primitive raises order by one, so the right-hand side at each positive degree uses only coefficients of G of lower degrees.",
+      "quantifiers": "The equality is part of the solution predicate for each real t, candidate G, and associated primitive J.",
+      "scope_and_credit": "The equation is from Hanna’s %C with the conventions evidenced by %e and %o, and is the equation in the fixed upstream claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The existence assertion covers zero, negative and irrational exponents as well as the endpoint t = 8/3.",
+      "clause": "existence",
+      "conclusion": "The first conjunct asserts at least one source solution independently of the subsequent coefficient sign requirement.",
+      "definitions": "A witness is a real formal power series satisfying the full normalized source predicate, including the primitive and equality.",
+      "dependencies": "The witness uses the frozen formal-series predicate. The fixed refutation invokes this conjunct of its assumed claim at 8/3.",
+      "hypotheses": "The exponent is arbitrary. Existence is the first conjunct of the assertion for that exponent.",
+      "nonvacuity": "Start at constant coefficient one and set each higher coefficient to the one fixed by the right-hand side using earlier coefficients. This construction explains why the sign statement has a witness at each t.",
+      "quantifiers": "The existential binder for G is inside the universal binder for t. The witness may depend on t.",
+      "scope_and_credit": "Hanna’s %C is conditional. The archive credits the explicit all-real existence formulation to TrureTuring preregistration #24155.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero and arbitrarily large finite degrees are included. A zero coefficient satisfies the inequality.",
+      "clause": "coefficient-index",
+      "conclusion": "The weak coefficient inequality is nonnegativity, and the EGF scaling preserves the sign at every degree.",
+      "definitions": "The notation [x^n]G(x) extracts an ordinary monomial coefficient, as does Lean PowerSeries.coeff at index j.",
+      "dependencies": "The indexing and sign condition use natural numbers, real order, and the Mathlib formal power-series coefficient map.",
+      "hypotheses": "The coefficients are real and G is a normalized solution. The OEIS EGF uses positive factors n! times 3 to the n.",
+      "nonvacuity": "Degree zero is one by normalization. The universal condition also covers degree 720 used in the fixed refutation.",
+      "quantifiers": "For the given normalized G the coefficient condition quantifies over every natural degree j.",
+      "scope_and_credit": "Hanna’s %C says entirely of nonnegative coefficients. The %e expansion supplies the positive EGF scaling.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The right side includes equality at 8/3, and the left side includes the constant coefficient and every higher degree.",
+      "clause": "threshold-equivalence",
+      "conclusion": "Nonnegativity implies t is at least 8/3, and t at least 8/3 implies nonnegativity at every degree of every source solution.",
+      "definitions": "The left side means coefficientwise nonnegativity and the right side is the exact real inequality (8 : ℝ) / 3 ≤ t.",
+      "dependencies": "The equivalence uses the source predicate, Mathlib’s formal-series coefficient map and real order, and Lean’s logical biconditional.",
+      "hypotheses": "G is assumed to satisfy the normalized source equation. The threshold inequality occurs inside the equivalence.",
+      "nonvacuity": "The separate existence conjunct supplies a normalized G at each t. Sufficiency thus applies to a witness at the threshold.",
+      "quantifiers": "At each real t the equivalence applies to every G satisfying the source predicate, with the left side quantified over all natural degrees.",
+      "scope_and_credit": "The equivalence belongs to Hanna’s %C. TrureTuring uses the sufficiency direction at equality to negate the joint assertion, leaving necessity outside the refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "beb99d6cc3bd32cbb968bd66c06b52351f84a4dd34dae4db5029e550c98097a1",
+  "repository": "lean4human/L4H-20261210-111303-C08B-hanna-a281186-real-exponent-positivity",
+  "reviewer_operation": "site-review-DEc3G4hDhswcc1pLNHiMhbZmJF2HkdQu6OKCNuex_P8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A281186 internal revision 10 has one %C conjecture containing both sides of a biconditional. The %N, %F, %e and %o entries corroborate the threshold specialization, formal normalization, positive coefficient scaling and integral convention. The frozen README and Lean target agree on the real domain, constant term one, formal real power, zero-constant primitive, implicit equation, explicit existence for each t, and both directions for every normalized G and all natural degrees. The archive credits the explicit existence formulation to preregistration #24155. The archived follow-up questions are outside the requested conjecture.",
+  "source_digest": "6d7b8d4f07a3bbd89af0cfdba78ba9f59741631096f5f34824870aa5bb6a5480",
+  "target_id": "proposition"
+}
